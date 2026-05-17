@@ -22,7 +22,7 @@ const Dashboard = () => {
   ]
 
   const recentActivity = [
-    { type: 'call', astrologer: 'Dr. Rajesh Kumar', date: '2024-01-15', duration: '15 min', amount: 375 },
+    { type: 'call', astrologer: 'Pt. Dilip Semwal', date: '2024-01-15', duration: '15 min', amount: 375 },
     { type: 'chat', astrologer: 'Priya Sharma', date: '2024-01-14', duration: '30 min', amount: 150 },
     { type: 'recharge', date: '2024-01-13', amount: 500 }
   ]

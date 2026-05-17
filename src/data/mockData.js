@@ -1,7 +1,7 @@
 // ==================== CUSTOMIZE YOUR ASTROLOGER DETAILS HERE ====================
 export const astrologerDetails = {
   id: 1,
-  name: "Dr. Rajesh Kumar", // Change to your name
+  name: "Pt. Dilip Semwal",
   title: "Renowned Vedic Astrologer", // Your title
   expertise: ["Vedic Astrology", "Kundli Matching", "Remedies"], // Your expertise areas
   experience: 15, // Years of experience
