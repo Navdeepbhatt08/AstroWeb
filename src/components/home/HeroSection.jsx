@@ -1,0 +1,118 @@
+import { motion } from 'framer-motion'
+import { ArrowRight, Sparkles, Star, Phone, MessageCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import Button from '../common/Button'
+import { astrologerDetails } from '../../data/mockData'
+
+const HeroSection = () => {
+  const zodiacSigns = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓']
+
+  return (
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Animated Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-cosmic-dark via-cosmic-purple/20 to-cosmic-blue/20" />
+
+      {/* Floating Zodiac Signs */}
+      {zodiacSigns.map((sign, i) => (
+        <motion.div
+          key={i}
+          className="absolute text-6xl text-white/10 font-bold"
+          initial={{
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight
+          }}
+          animate={{
+            y: [0, -30, 0],
+            rotate: [0, 360]
+          }}
+          transition={{
+            duration: 10 + i,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          style={{
+            left: `${10 + (i * 8)}%`,
+            top: `${20 + (i * 6)}%`
+          }}
+        >
+          {sign}
+        </motion.div>
+      ))}
+
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            className="text-8xl mb-6"
+          >
+            ✨
+          </motion.div>
+
+          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+            <span className="gradient-text">{astrologerDetails.name}</span>
+            <br />
+            <span className="text-white">{astrologerDetails.title}</span>
+          </h1>
+
+          <p className="text-lg text-gray-400 mb-8 max-w-3xl mx-auto">
+            {astrologerDetails.about}
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Link to="/about">
+              <Button size="lg" className="flex items-center justify-center space-x-2">
+                <span>View Portfolio</span>
+                <ArrowRight size={20} />
+              </Button>
+            </Link>
+            <Link to="/contact">
+              <Button variant="secondary" size="lg">
+                Get In Touch
+              </Button>
+            </Link>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {[
+              { label: 'Years Experience', value: `${astrologerDetails.experience}+` },
+              { label: 'Happy Clients', value: `${astrologerDetails.reviews}+` },
+              { label: 'Consultations', value: '5000+' },
+              { label: 'Rating', value: `${astrologerDetails.rating}/5` }
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 + (i * 0.1) }}
+                className="glass-card p-4"
+              >
+                <div className="text-3xl font-bold gradient-text">{stat.value}</div>
+                <div className="text-gray-400 text-sm">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        animate={{ y: [0, 10, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+      >
+        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/50 rounded-full mt-2" />
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+export default HeroSection
