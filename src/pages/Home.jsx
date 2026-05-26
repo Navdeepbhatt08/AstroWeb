@@ -3,7 +3,7 @@ import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import HeroSection from '../components/home/HeroSection'
 import { astrologerDetails, mockHoroscopes } from '../data/mockData'
-import { ArrowRight, Star, Award, BookOpen, Users, TrendingUp, MessageCircle } from 'lucide-react'
+import { ArrowRight, Star, Award, BookOpen, Users, TrendingUp, MessageCircle, Send } from 'lucide-react'
 import Button from '../components/common/Button'
 import { Link } from 'react-router-dom'
 import Card from '../components/common/Card'
@@ -394,6 +394,37 @@ const Home = () => {
             <Link to="/contact">
               <Button size="lg">
                 Contact Me <ArrowRight size={20} className="ml-2" />
+              </Button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WhatsApp CTA Section */}
+      <section className="py-20 px-4 bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-y border-blue-500/30">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <div className="flex justify-center mb-6">
+              <div className="text-6xl p-4 bg-blue-500/20 rounded-full">
+                💭
+              </div>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Chat with Us</h2>
+            <p className="text-gray-300 mb-8 max-w-2xl mx-auto text-base sm:text-lg">
+              Have questions or need immediate guidance? Start a live chat with our team for personalized support
+            </p>
+            <Link to="/chat">
+              <Button
+                size="lg"
+                className="bg-gradient-to-r from-cosmic-purple to-cosmic-blue hover:from-cosmic-light hover:to-cosmic-accent text-white flex items-center justify-center space-x-2"
+              >
+                <Send size={20} />
+                <span>Start Chat Now</span>
               </Button>
             </Link>
           </motion.div>

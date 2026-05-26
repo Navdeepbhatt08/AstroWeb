@@ -19,7 +19,7 @@ export const astrologerDetails = {
   qualifications: "Ph.D. in Vedic Astrology, Jyotish Visharad", // Your qualifications
   location: "Dehradun, India", // Your location
   phone: "+91 9930304506", // Your phone number
-  email: "dilipsemwal@example.com", // Your email
+  email: "dilipsemwal@gmail.com", // Your email
   whatsapp: "+91 9930304506", // Your WhatsApp number
   social: {},
   about:
