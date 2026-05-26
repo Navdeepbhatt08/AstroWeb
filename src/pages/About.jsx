@@ -12,7 +12,7 @@ const About = () => {
     { year: '2009', title: 'Started Journey', description: 'Began studying Vedic Astrology' },
     { year: '2014', title: 'First Certification', description: 'Completed Jyotish Visharad' },
     { year: '2018', title: 'Ph.D. in Astrology', description: 'Earned doctorate in Vedic Astrology' },
-    { year: '2024', title: '1000+ Clients', description: 'Helped over 1000 clients transform their lives' }
+    { year: '2021', title: '1000+ Clients', description: 'Helped over 1000 clients transform their lives' }
   ]
 
   return (
@@ -45,22 +45,22 @@ const About = () => {
                   alt={astrologerDetails.name}
                   className="w-full h-96 object-cover rounded-2xl mb-6"
                 />
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="text-center p-4 bg-white/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.experience}+</div>
-                    <div className="text-sm text-gray-400">Years Experience</div>
+                    <div className="text-sm text-gray-600">Years Experience</div>
                   </div>
                   <div className="text-center p-4 bg-white/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.reviews}+</div>
-                    <div className="text-sm text-gray-400">Happy Clients</div>
+                    <div className="text-sm text-gray-600">Happy Clients</div>
                   </div>
                   <div className="text-center p-4 bg-white/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.rating}</div>
-                    <div className="text-sm text-gray-400">Rating</div>
+                    <div className="text-sm text-gray-600">Rating</div>
                   </div>
                   <div className="text-center p-4 bg-white/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.expertise.length}</div>
-                    <div className="text-sm text-gray-400">Expertise Areas</div>
+                    <div className="text-sm text-gray-600">Expertise Areas</div>
                   </div>
                 </div>
               </div>
@@ -77,8 +77,14 @@ const About = () => {
                   <Heart className="text-cosmic-accent" size={24} />
                   <span>My Journey</span>
                 </h2>
-                <p className="text-gray-300 leading-relaxed">
+                <p className="text-astro-brown leading-relaxed">
                   {astrologerDetails.about}
+                </p>
+                <p className="text-astro-brown font-semibold bg-astro-orange/20 p-2 rounded mb-2">
+                  Performed Vedic pooja and astrology services for 5 years in abroad.
+                </p>
+                <p className="text-astro-brown font-semibold bg-astro-orange/20 p-2 rounded">
+                  Studied Shukla-yajurveda From South India.
                 </p>
               </Card>
 
@@ -87,7 +93,7 @@ const About = () => {
                   <GraduationCap className="text-cosmic-light" size={24} />
                   <span>Qualifications</span>
                 </h2>
-                <p className="text-gray-300">{astrologerDetails.qualifications}</p>
+                <p className="text-gray-800">{astrologerDetails.qualifications}</p>
               </Card>
 
               <Card>
@@ -110,7 +116,7 @@ const About = () => {
                   <Calendar className="text-cosmic-light" size={24} />
                   <span>Availability</span>
                 </h2>
-                <p className="text-gray-300">{astrologerDetails.availability}</p>
+                <p className="text-gray-800">{astrologerDetails.availability}</p>
               </Card>
 
               <Link to="/contact">

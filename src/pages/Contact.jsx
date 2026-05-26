@@ -45,7 +45,7 @@ const Contact = () => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              className="space-y-6"
+              className="space-y-6 w-full"
             >
               <Card>
                 <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
@@ -57,7 +57,11 @@ const Contact = () => {
                     <div>
                       <div className="text-sm text-gray-400">Phone</div>
                       <div className="font-semibold">{astrologerDetails.phone}</div>
+                      
                     </div>
+                    <a href={`tel:${astrologerDetails.phone.replace(/\s+/g, '')}`} className="flex items-center justify-center space-x-2 py-3 px-14 border-2 border-astro-orange text-astro-orange rounded-xl hover:bg-astro-orange/5 transition-all duration-200 text-sm font-bold">
+              <Phone size={16} />
+            </a>
                   </div>
                   <div className="flex items-center space-x-4 p-4 bg-white/5 rounded-lg">
                     <div className="p-3 bg-cosmic-blue/20 rounded-lg">
@@ -81,10 +85,15 @@ const Contact = () => {
                     <div className="p-3 bg-green-500/20 rounded-lg">
                       <MessageCircle className="text-green-500" size={24} />
                     </div>
-                    <div>
-                      <div className="text-sm text-gray-400">WhatsApp</div>
+                    <div >
+                      <div className="text-sm text-gray-400"  >WhatsApp</div>
                       <div className="font-semibold">{astrologerDetails.whatsapp}</div>
-                    </div>
+                      
+                    </div> <hr />
+                     <a href={`https://wa.me/${astrologerDetails.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center space-x-2  py-3 px-10 bg-gradient-to-r from-astro-orange to-astro-orange-dark text-white rounded-xl shadow-lg shadow-astro-orange/20 hover:shadow-astro-orange/30 transition-all duration-200 text-sm font-bold">
+                                  <MessageCircle size={16} />
+                                  <span>Chat</span>
+                                </a>
                   </div>
                 </div>
               </Card>
@@ -95,6 +104,7 @@ const Contact = () => {
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
+              className="w-full"
             >
               <Card>
                 <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
