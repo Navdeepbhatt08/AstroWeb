@@ -36,7 +36,7 @@ const Navbar = () => {
             >
               ✨
             </motion.div>
-            <span className="text-2xl font-bold gradient-text">Cosmic Connect</span>
+            <span className="text-2xl font-bold gradient-text">Pt. Dilip Semwal</span>
           </Link>
 
           {/* Desktop Navigation */}
