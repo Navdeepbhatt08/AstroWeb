@@ -1,33 +1,100 @@
-import profileImage from "../components/image.png";
+import profileImage from "../components/image.jpg";
 
 // ==================== CUSTOMIZE YOUR ASTROLOGER DETAILS HERE ====================
 export const astrologerDetails = {
   id: 1,
   name: "Pt. Dilip Semwal",
   title: "Renowned Vedic Astrologer", // Your title
-  expertise: ["Vedic Astrology", "Kundli Matching", "Remedies"], // Your expertise areas
-  experience: 6, // Years of experience
+  expertise: ["Vedic Astrology", "Kundli Matching", "Remedies","Marriage Compatability"], // Your expertise areas
+  experience: 20, // Years of experience
   rating: 4.9,
   reviews: 1050,
   pricePerMinute: 25, // Your consultation rate
-  languages: ["Hindi", "English"], // Languages you speak
+  languages: ["Hindi", "English", "Sanskrit"], // Languages you speak
   image: profileImage, // Your profile image URL
   isOnline: true,
   description:
-    "Expert Vedic astrologer with 6+ years of experience. Specialized in career guidance, marriage compatibility, and life predictions. Providing accurate remedies and spiritual guidance to transform lives.",
+    "Expert Vedic astrologer with 20+ years of experience. Specialized in career guidance, marriage compatibility, and life predictions. Providing accurate remedies and spiritual guidance to transform lives.",
   availability: "Mon-Sat, 9AM-9PM", // Your availability
   qualifications: "Ph.D. in Vedic Astrology, Jyotish Visharad", // Your qualifications
   location: "Dehradun, India", // Your location
   phone: "+91 9930304506", // Your phone number
-  email: "dilipsemwal@gmail.com", // Your email
+  email: "dilipsemwal2015@gmail.com", // Your email
   whatsapp: "+91 9930304506", // Your WhatsApp number
   social: {},
   about:
-    "With over 6 years of experience in Vedic Astrology, I have helped thousands of individuals find clarity and direction in their lives. My approach combines ancient wisdom with modern understanding to provide practical solutions for career, relationships, health, and spiritual growth.",
+    "With over 20 years of experience in Vedic Astrology, I have helped thousands of individuals find clarity and direction in their lives. My approach combines ancient wisdom with modern understanding to provide practical solutions for career, relationships, health, and spiritual growth.",
 };
 
 // For compatibility with existing components
 export const mockAstrologers = [astrologerDetails];
+
+// Enhanced services with detailed information
+export const astrologerServices = [
+  {
+    id: 1,
+    title: "Palm Reading",
+    description: "Detailed analysis of your palm lines to reveal your personality, life path, and future possibilities.",
+    icon: "🖐️",
+    price: "₹300/session",
+    duration: "30 mins",
+    details: "Comprehensive palm reading including life line, heart line, and destiny indicators"
+  },
+  {
+    id: 2,
+    title: "Kundali Analysis",
+    description: "In-depth analysis of your birth chart, planetary alignments, and planetary periods (Dashas).",
+    icon: "📊",
+    price: "₹500/session",
+    duration: "45 mins",
+    details: "Complete birth chart analysis with planetary positions, aspects, and timing predictions"
+  },
+  {
+    id: 3,
+    title: "Marriage Compatibility",
+    description: "Kundli matching and compatibility analysis for couples to ensure a harmonious marriage.",
+    icon: "💑",
+    price: "₹800/session",
+    duration: "60 mins",
+    details: "36-guna matching, doshas analysis, and remedies for incompatibilities"
+  },
+  {
+    id: 4,
+    title: "Remedial Solutions",
+    description: "Personalized gemstone recommendations, sacred mantra guidance, and ritual performance instructions for planetary peace.",
+    icon: "💎",
+    price: "₹600/session",
+    duration: "45 mins",
+    details: "Gemstones recommendation, sacred mantras, and ritual performances for planetary peace."
+  },
+  {
+    id: 5,
+    title: "Vastu Consultation",
+    description: "Harmonize your living or working space with ancient Vastu Shastra principles for peace, health, and prosperity.",
+    icon: "🏠",
+    price: "₹700/session",
+    duration: "60 mins",
+    details: "Complete Vastu analysis with recommendations for home and office spaces"
+  },
+  {
+    id: 6,
+    title: "Electional Astrology (Muhurth)",
+    description: "Finding the most auspicious cosmic timing for weddings, business launches, and important new beginnings.",
+    icon: "⏰",
+    price: "₹500/session",
+    duration: "30 mins",
+    details: "Calculate optimal timing for weddings, business launches, and important ceremonies"
+  },
+  {
+    id: 7,
+    title: "Annual Solar Return (Varshphal)",
+    description: "Yearly predictions and guidance based on your solar return chart to plan and navigate the year ahead.",
+    icon: "🌞",
+    price: "₹400/session",
+    duration: "30 mins",
+    details: "Annual horoscope with detailed predictions for all life areas"
+  }
+];
 
 export const mockHoroscopes = {
   aries: {

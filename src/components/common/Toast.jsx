@@ -26,8 +26,8 @@ const Toast = ({ message, type = 'success', onClose }) => {
         className={`fixed top-4 right-4 z-50 glass-card border ${colors[type]} p-4 flex items-center space-x-3 min-w-80`}
       >
         {icons[type]}
-        <span className="text-white">{message}</span>
-        <button onClick={onClose} className="ml-auto text-gray-400 hover:text-white">
+        <span className="text-astro-brown-dark">{message}</span>
+        <button onClick={onClose} className="ml-auto text-astro-brown hover:text-astro-orange">
           <X size={16} />
         </button>
       </motion.div>

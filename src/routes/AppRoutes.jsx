@@ -15,6 +15,7 @@ import Admin from '../pages/Admin'
 import AstrologerPanel from '../pages/AstrologerPanel'
 import About from '../pages/About'
 import Contact from '../pages/Contact'
+import Services from '../pages/Services'
 import { astrologerDetails } from '../data/mockData'
 
 // Protected Route Component
@@ -72,6 +73,7 @@ const AppRoutes = () => {
       {/* Public Routes */}
       <Route path="/" element={<Home />} />
       <Route path="/about" element={<About />} />
+      <Route path="/services" element={<Services />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/horoscope" element={<Horoscope />} />
       <Route path="/horoscope/:sign" element={<Horoscope />} />

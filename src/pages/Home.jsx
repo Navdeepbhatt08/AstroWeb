@@ -1,14 +1,32 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import HeroSection from '../components/home/HeroSection'
-import { astrologerDetails, mockHoroscopes } from '../data/mockData'
+import ServiceCard from '../components/home/ServiceCard'
+import ChatWindow from '../components/chat/ChatWindow'
+import CallInterface from '../components/call/CallInterface'
+import { astrologerDetails, mockHoroscopes, astrologerServices } from '../data/mockData'
 import { ArrowRight, Star, Award, BookOpen, Users, TrendingUp, MessageCircle, Send } from 'lucide-react'
 import Button from '../components/common/Button'
 import { Link } from 'react-router-dom'
 import Card from '../components/common/Card'
 
 const Home = () => {
+  const [showChat, setShowChat] = useState(false)
+  const [showCall, setShowCall] = useState(false)
+  const [selectedService, setSelectedService] = useState(null)
+
+  const handleChat = (service) => {
+    setSelectedService(service)
+    setShowChat(true)
+  }
+
+  const handleCall = (service) => {
+    setSelectedService(service)
+    setShowCall(true)
+  }
+
   const portfolioItems = [
     {
       id: 1,
@@ -85,17 +103,17 @@ const Home = () => {
                   className="w-full h-96 object-cover rounded-2xl mb-6"
                 />
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="text-center p-4 bg-white/5 rounded-xl">
+                  <div className="text-center p-4 bg-astro-orange/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.experience}+</div>
-                    <div className="text-sm text-gray-400">Years</div>
+                    <div className="text-sm text-astro-brown">Years</div>
                   </div>
-                  <div className="text-center p-4 bg-white/5 rounded-xl">
+                  <div className="text-center p-4 bg-astro-orange/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.reviews}+</div>
-                    <div className="text-sm text-gray-400">Clients</div>
+                    <div className="text-sm text-astro-brown">Clients</div>
                   </div>
-                  <div className="text-center p-4 bg-white/5 rounded-xl">
+                  <div className="text-center p-4 bg-astro-orange/5 rounded-xl">
                     <div className="text-3xl font-bold gradient-text">{astrologerDetails.rating}</div>
-                    <div className="text-sm text-gray-400">Rating</div>
+                    <div className="text-sm text-astro-brown">Rating</div>
                   </div>
                 </div>
               </div>
@@ -107,29 +125,29 @@ const Home = () => {
               viewport={{ once: true }}
             >
               <h2 className="text-4xl font-bold mb-6 gradient-text">About Me</h2>
-              <p className="text-gray-300 text-lg mb-6 leading-relaxed">
+              <p className="text-astro-brown text-lg mb-6 leading-relaxed">
                 {astrologerDetails.about}
               </p>
               <div className="space-y-4 mb-8">
                 <div className="flex items-center space-x-3">
-                  <Award className="text-cosmic-light" size={24} />
+                  <Award className="text-astro-orange" size={24} />
                   <div>
-                    <div className="font-semibold">Qualifications</div>
-                    <div className="text-gray-400">{astrologerDetails.qualifications}</div>
+                    <div className="font-semibold text-astro-brown-dark">Qualifications</div>
+                    <div className="text-astro-brown">{astrologerDetails.qualifications}</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <BookOpen className="text-cosmic-light" size={24} />
+                  <BookOpen className="text-astro-orange" size={24} />
                   <div>
-                    <div className="font-semibold">Expertise</div>
-                    <div className="text-gray-400">{astrologerDetails.expertise.join(', ')}</div>
+                    <div className="font-semibold text-astro-brown-dark">Expertise</div>
+                    <div className="text-astro-brown">{astrologerDetails.expertise.join(', ')}</div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <Users className="text-cosmic-light" size={24} />
+                  <Users className="text-astro-orange" size={24} />
                   <div>
-                    <div className="font-semibold">Languages</div>
-                    <div className="text-gray-400">{astrologerDetails.languages.join(', ')}</div>
+                    <div className="font-semibold text-astro-brown-dark">Languages</div>
+                    <div className="text-astro-brown">{astrologerDetails.languages.join(', ')}</div>
                   </div>
                 </div>
               </div>
@@ -144,7 +162,7 @@ const Home = () => {
       </section>
 
       {/* Portfolio/Case Studies Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-cosmic-purple/10">
+      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-astro-orange/5">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -152,8 +170,8 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4">Success Stories</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">Success Stories</h2>
+            <p className="text-astro-brown max-w-2xl mx-auto">
               Real results from real consultations
             </p>
           </motion.div>
@@ -174,12 +192,12 @@ const Home = () => {
                     className="w-full h-48 object-cover"
                   />
                   <div className="p-6">
-                    <div className="text-sm text-cosmic-light mb-2">{item.category}</div>
-                    <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                    <p className="text-gray-400 mb-4">{item.description}</p>
+                    <div className="text-sm text-astro-orange mb-2 font-semibold">{item.category}</div>
+                    <h3 className="text-xl font-bold text-astro-brown-dark mb-2">{item.title}</h3>
+                    <p className="text-astro-brown mb-4">{item.description}</p>
                     <div className="flex items-center justify-between">
-                      <div className="text-sm font-semibold text-green-500">{item.result}</div>
-                      <TrendingUp className="text-cosmic-light" size={20} />
+                      <div className="text-sm font-semibold text-green-600">{item.result}</div>
+                      <TrendingUp className="text-astro-orange" size={20} />
                     </div>
                   </div>
                 </Card>
@@ -198,34 +216,39 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4">My Services</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Expert guidance in {astrologerDetails.expertise.join(', ')}
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">My Services</h2>
+            <p className="text-astro-brown max-w-2xl mx-auto">
+              Comprehensive astrological services tailored to your needs
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {astrologerDetails.expertise.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <div className="glass-card p-6 text-center h-full hover:bg-white/10 transition-colors">
-                  <div className="text-5xl mb-4">🔮</div>
-                  <h3 className="text-xl font-semibold mb-2">{exp}</h3>
-                  <p className="text-gray-400">Professional guidance and accurate predictions</p>
-                </div>
-              </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {astrologerServices.map((service, index) => (
+              <ServiceCard
+                key={service.id}
+                service={service}
+                index={index}
+              />
             ))}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mt-12"
+          >
+            <Link to="/contact">
+              <Button size="lg" className="gap-2">
+                Book a Consultation <ArrowRight size={20} />
+              </Button>
+            </Link>
+          </motion.div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-4 bg-gradient-to-b from-transparent to-cosmic-blue/10">
+      <section id="testimonials" className="py-20 px-4 bg-gradient-to-b from-transparent to-astro-orange/5">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -233,8 +256,8 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4">What Clients Say</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">What Clients Say</h2>
+            <p className="text-astro-brown max-w-2xl mx-auto">
               Testimonials from satisfied clients
             </p>
           </motion.div>
@@ -254,7 +277,7 @@ const Home = () => {
                       <Star key={i} className="text-yellow-500 fill-yellow-500" size={16} />
                     ))}
                   </div>
-                  <p className="text-gray-300 mb-6 italic">"{testimonial.content}"</p>
+                  <p className="text-astro-brown mb-6 italic">"{testimonial.content}"</p>
                   <div className="flex items-center space-x-3">
                     <img
                       src={testimonial.image}
@@ -262,8 +285,8 @@ const Home = () => {
                       className="w-12 h-12 rounded-full object-cover"
                     />
                     <div>
-                      <div className="font-semibold">{testimonial.name}</div>
-                      <div className="text-sm text-gray-400">{testimonial.role}</div>
+                      <div className="font-semibold text-astro-brown-dark">{testimonial.name}</div>
+                      <div className="text-sm text-astro-brown">{testimonial.role}</div>
                     </div>
                   </div>
                 </Card>
@@ -274,7 +297,7 @@ const Home = () => {
       </section>
 
       {/* Why Choose Me */}
-      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-cosmic-blue/10">
+      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-astro-orange/5">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -282,8 +305,8 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4">Why Choose Me?</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">Why Choose Me?</h2>
+            <p className="text-astro-brown max-w-2xl mx-auto">
               Experience authentic and accurate astrological guidance
             </p>
           </motion.div>
@@ -291,17 +314,17 @@ const Home = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                icon: <Award size={40} className="text-cosmic-light" />,
-                title: '15+ Years Experience',
+                icon: <Award size={40} className="text-astro-orange" />,
+                title: '20+ Years Experience',
                 description: 'Proven track record with thousands of satisfied clients'
               },
               {
-                icon: <Star size={40} className="text-cosmic-light" />,
+                icon: <Star size={40} className="text-astro-orange" />,
                 title: '4.9 Star Rating',
                 description: 'Consistently high ratings from happy clients'
               },
               {
-                icon: <Users size={40} className="text-cosmic-light" />,
+                icon: <Users size={40} className="text-astro-orange" />,
                 title: 'Personalized Approach',
                 description: 'Tailored guidance for your unique situation'
               }
@@ -315,8 +338,8 @@ const Home = () => {
                 className="text-center"
               >
                 <div className="flex justify-center mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                <p className="text-gray-400">{feature.description}</p>
+                <h3 className="text-xl font-semibold mb-2 text-astro-brown-dark">{feature.title}</h3>
+                <p className="text-astro-brown">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -332,8 +355,8 @@ const Home = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <h2 className="text-4xl font-bold mb-4">Latest Articles</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">Latest Articles</h2>
+            <p className="text-astro-brown max-w-2xl mx-auto">
               Insights and guidance on astrology and life
             </p>
           </motion.div>
@@ -367,10 +390,10 @@ const Home = () => {
                 transition={{ delay: index * 0.1 }}
               >
                 <Card className="h-full">
-                  <div className="text-sm text-cosmic-light mb-2">{article.category}</div>
-                  <h3 className="text-xl font-bold mb-2">{article.title}</h3>
-                  <p className="text-gray-400 mb-4">{article.excerpt}</p>
-                  <div className="text-sm text-gray-500">{article.date}</div>
+                  <div className="text-sm text-astro-orange mb-2 font-semibold">{article.category}</div>
+                  <h3 className="text-xl font-bold mb-2 text-astro-brown-dark">{article.title}</h3>
+                  <p className="text-astro-brown mb-4">{article.excerpt}</p>
+                  <div className="text-sm text-astro-brown/60">{article.date}</div>
                 </Card>
               </motion.div>
             ))}
@@ -387,8 +410,8 @@ const Home = () => {
             viewport={{ once: true }}
             className="glass-card p-12 text-center"
           >
-            <h2 className="text-4xl font-bold mb-4">Ready to Transform Your Life?</h2>
-            <p className="text-gray-400 mb-8 max-w-2xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4 text-astro-brown-dark">Ready to Transform Your Life?</h2>
+            <p className="text-astro-brown mb-8 max-w-2xl mx-auto">
               Get in touch with {astrologerDetails.name} for personalized astrological guidance
             </p>
             <Link to="/contact">
@@ -401,7 +424,7 @@ const Home = () => {
       </section>
 
       {/* WhatsApp CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-blue-900/20 to-purple-900/20 border-y border-blue-500/30">
+      <section className="py-20 px-4 bg-gradient-to-r from-blue-500/10 to-blue-500/5 border-y border-astro-orange/20">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -410,19 +433,16 @@ const Home = () => {
             className="text-center"
           >
             <div className="flex justify-center mb-6">
-              <div className="text-6xl p-4 bg-blue-500/20 rounded-full">
+              <div className="text-6xl p-4 bg-astro-orange/10 rounded-full">
                 💭
               </div>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Chat with Us</h2>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto text-base sm:text-lg">
+            <p className="text-astro-brown mb-8 max-w-2xl mx-auto text-base sm:text-lg">
               Have questions or need immediate guidance? Start a live chat with our team for personalized support
             </p>
             <Link to="/chat">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-cosmic-purple to-cosmic-blue hover:from-cosmic-light hover:to-cosmic-accent text-white flex items-center justify-center space-x-2"
-              >
+              <Button size="lg">
                 <Send size={20} />
                 <span>Start Chat Now</span>
               </Button>
@@ -432,7 +452,7 @@ const Home = () => {
       </section>
 
       {/* WhatsApp CTA Section */}
-      <section className="py-20 px-4 bg-gradient-to-r from-green-900/20 to-emerald-900/20 border-y border-green-500/30">
+      <section className="py-20 px-4 bg-gradient-to-r from-green-500/10 to-green-500/5 border-y border-astro-orange/20">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -441,12 +461,12 @@ const Home = () => {
             className="text-center"
           >
             <div className="flex justify-center mb-6">
-              <div className="text-6xl p-4 bg-green-500/20 rounded-full">
+              <div className="text-6xl p-4 bg-astro-orange/10 rounded-full">
                 💬
               </div>
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Chat on WhatsApp</h2>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto text-base sm:text-lg">
+            <p className="text-astro-brown mb-8 max-w-2xl mx-auto text-base sm:text-lg">
               Have questions? Connect with me instantly on WhatsApp for quick responses and immediate support
             </p>
             <a
@@ -468,6 +488,22 @@ const Home = () => {
       </section>
 
       <Footer />
+
+      {/* Modals for Chat and Call */}
+      {showChat && (
+        <ChatWindow 
+          astrologer={astrologerDetails} 
+          service={selectedService}
+          onClose={() => setShowChat(false)} 
+        />
+      )}
+      {showCall && (
+        <CallInterface 
+          astrologer={astrologerDetails} 
+          service={selectedService}
+          onEndCall={() => setShowCall(false)} 
+        />
+      )}
     </div>
   )
 }

@@ -88,61 +88,7 @@ const Contact = () => {
                   </div>
                 </div>
               </Card>
-
-              <Card>
-                <h2 className="text-2xl font-bold mb-6">Follow Me</h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <a
-                    href={astrologerDetails.social.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-3 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
-                  >
-                    <Youtube className="text-red-500" size={24} />
-                    <span>YouTube</span>
-                  </a>
-                  <a
-                    href={astrologerDetails.social.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-3 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
-                  >
-                    <Instagram className="text-pink-500" size={24} />
-                    <span>Instagram</span>
-                  </a>
-                  <a
-                    href={astrologerDetails.social.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-3 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
-                  >
-                    <Facebook className="text-blue-500" size={24} />
-                    <span>Facebook</span>
-                  </a>
-                  <a
-                    href={astrologerDetails.social.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-3 p-4 bg-white/5 rounded-lg hover:bg-white/10 transition-colors"
-                  >
-                    <Twitter className="text-sky-500" size={24} />
-                    <span>Twitter</span>
-                  </a>
-                </div>
-              </Card>
-
-              <Card className="bg-gradient-to-br from-cosmic-purple/20 to-cosmic-blue/20">
-                <h2 className="text-xl font-bold mb-4">Quick Consultation</h2>
-                <p className="text-gray-300 mb-4">
-                  Need immediate guidance? Start a consultation right now!
-                </p>
-                <div className="text-3xl font-bold gradient-text mb-4">
-                  ₹{astrologerDetails.pricePerMinute}/min
-                </div>
-                <Button className="w-full">
-                  Start Consultation
-                </Button>
-              </Card>
+             
             </motion.div>
 
             {/* Contact Form */}

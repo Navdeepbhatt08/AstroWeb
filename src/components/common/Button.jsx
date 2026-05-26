@@ -3,15 +3,15 @@ import { cn } from '../../utils/cn'
 
 const Button = ({ children, variant = 'primary', size = 'md', className, ...props }) => {
   const baseStyles = 'font-semibold rounded-xl transition-all duration-300 transform hover:scale-105'
-  
+
   const variants = {
-    primary: 'bg-gradient-to-r from-cosmic-purple to-cosmic-blue hover:from-cosmic-light hover:to-cosmic-accent text-white',
-    secondary: 'bg-white/10 border border-white/20 hover:bg-white/20 text-white',
-    outline: 'border-2 border-cosmic-purple text-cosmic-purple hover:bg-cosmic-purple hover:text-white',
-    ghost: 'hover:bg-white/10 text-white',
+    primary: 'bg-gradient-to-r from-astro-orange to-astro-orange-dark hover:from-astro-orange-dark hover:to-astro-orange text-white',
+    secondary: 'bg-astro-orange/10 border border-astro-orange/30 hover:bg-astro-orange/20 text-astro-orange',
+    outline: 'border-2 border-astro-orange text-astro-orange hover:bg-astro-orange hover:text-white',
+    ghost: 'hover:bg-astro-orange/10 text-astro-brown-dark',
     danger: 'bg-red-500 hover:bg-red-600 text-white'
   }
-  
+
   const sizes = {
     sm: 'py-2 px-4 text-sm',
     md: 'py-3 px-6',

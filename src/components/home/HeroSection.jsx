@@ -8,15 +8,15 @@ const HeroSection = () => {
   const zodiacSigns = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓']
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
       {/* Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-cosmic-dark via-cosmic-purple/20 to-cosmic-blue/20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-astro-light via-astro-cream to-astro-orange/5" />
 
-      {/* Floating Zodiac Signs */}
+      {/* Floating Zodiac Signs - Blurred */}
       {zodiacSigns.map((sign, i) => (
         <motion.div
           key={i}
-          className="absolute text-6xl text-white/10 font-bold"
+          className="absolute text-6xl text-astro-orange/10 font-bold blur-sm"
           initial={{
             x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight
@@ -32,12 +32,16 @@ const HeroSection = () => {
           }}
           style={{
             left: `${10 + (i * 8)}%`,
-            top: `${20 + (i * 6)}%`
+            top: `${20 + (i * 6)}%`,
+            filter: 'blur(2px)'
           }}
         >
           {sign}
         </motion.div>
       ))}
+
+      {/* Overlay for better text readability - More Blurred */}
+      <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-white/10 to-white/40 pointer-events-none backdrop-blur-sm" />
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -57,10 +61,10 @@ const HeroSection = () => {
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
             <span className="gradient-text">{astrologerDetails.name}</span>
             <br />
-            <span className="text-white text-2xl sm:text-3xl md:text-5xl lg:text-6xl">{astrologerDetails.title}</span>
+            <span className="text-astro-brown-dark text-2xl sm:text-3xl md:text-5xl lg:text-6xl">{astrologerDetails.title}</span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-gray-400 mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
+          <p className="text-sm sm:text-base md:text-lg text-astro-brown max-w-3xl mx-auto px-2">
             {astrologerDetails.about}
           </p>
 
@@ -72,7 +76,7 @@ const HeroSection = () => {
               </Button>
             </Link>
             <Link to="/contact" className="w-full sm:w-auto">
-              <Button variant="primary" size="lg" className="w-full sm:w-auto text-sm sm:text-base ring-2 ring-cosmic-accent shadow-lg shadow-cosmic-accent/50">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto text-sm sm:text-base ring-2 ring-astro-orange shadow-lg shadow-astro-orange/30">
                 Get In Touch
               </Button>
             </Link>
@@ -94,7 +98,7 @@ const HeroSection = () => {
                 className="glass-card p-3 sm:p-4"
               >
                 <div className="text-xl sm:text-2xl md:text-3xl font-bold gradient-text">{stat.value}</div>
-                <div className="text-gray-400 text-xs sm:text-sm">{stat.label}</div>
+                <div className="text-astro-brown text-xs sm:text-sm">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -107,8 +111,8 @@ const HeroSection = () => {
         animate={{ y: [0, 10, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white/50 rounded-full mt-2" />
+        <div className="w-6 h-10 border-2 border-astro-orange/30 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-astro-orange/50 rounded-full mt-2" />
         </div>
       </motion.div>
     </section>
