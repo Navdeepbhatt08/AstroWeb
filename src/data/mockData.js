@@ -4,25 +4,22 @@ export const astrologerDetails = {
   name: "Pt. Dilip Semwal",
   title: "Renowned Vedic Astrologer", // Your title
   expertise: ["Vedic Astrology", "Kundli Matching", "Remedies"], // Your expertise areas
-  experience: 15, // Years of experience
+  experience: 6, // Years of experience
   rating: 4.9,
-  reviews: 1250,
+  reviews: 1050,
   pricePerMinute: 25, // Your consultation rate
   languages: ["Hindi", "English"], // Languages you speak
-  image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop", // Your profile image URL
+  image: "../components/layout/image.png", // Your profile image URL
   isOnline: true,
   description: "Expert Vedic astrologer with 15+ years of experience. Specialized in career guidance, marriage compatibility, and life predictions. Providing accurate remedies and spiritual guidance to transform lives.",
   availability: "Mon-Sat, 9AM-9PM", // Your availability
   qualifications: "Ph.D. in Vedic Astrology, Jyotish Visharad", // Your qualifications
-  location: "Mumbai, India", // Your location
-  phone: "+91 98765 43210", // Your phone number
-  email: "astrologer@example.com", // Your email
-  whatsapp: "+91 98765 43210", // Your WhatsApp number
+  location: "Dehradun, India", // Your location
+  phone: "+91 9930304506", // Your phone number
+  email: "dilipsemwal@example.com", // Your email
+  whatsapp: "+91 9930304506", // Your WhatsApp number
   social: {
-    youtube: "https://youtube.com/yourchannel",
-    instagram: "https://instagram.com/yourhandle",
-    facebook: "https://facebook.com/yourpage",
-    twitter: "https://twitter.com/yourhandle"
+   
   },
   about: "With over 15 years of experience in Vedic Astrology, I have helped thousands of individuals find clarity and direction in their lives. My approach combines ancient wisdom with modern understanding to provide practical solutions for career, relationships, health, and spiritual growth."
 }
