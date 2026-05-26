@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Sparkles, Star, Phone, MessageCircle } from 'lucide-react'
+import { ArrowRight, Sparkles, Star, Phone, MessageCircle, MessageSquare } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Button from '../common/Button'
 import { astrologerDetails } from '../../data/mockData'
@@ -49,37 +49,37 @@ const HeroSection = () => {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="text-8xl mb-6"
+            className="text-6xl sm:text-8xl mb-4 sm:mb-6"
           >
             ✨
           </motion.div>
 
-          <h1 className="text-5xl md:text-7xl font-bold mb-6">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
             <span className="gradient-text">{astrologerDetails.name}</span>
             <br />
-            <span className="text-white">{astrologerDetails.title}</span>
+            <span className="text-white text-2xl sm:text-3xl md:text-5xl lg:text-6xl">{astrologerDetails.title}</span>
           </h1>
 
-          <p className="text-lg text-gray-400 mb-8 max-w-3xl mx-auto">
+          <p className="text-sm sm:text-base md:text-lg text-gray-400 mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
             {astrologerDetails.about}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link to="/about">
-              <Button size="lg" className="flex items-center justify-center space-x-2">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 sm:mb-12 px-2">
+            <Link to="/about" className="w-full sm:w-auto">
+              <Button size="lg" className="flex items-center justify-center space-x-2 w-full sm:w-auto text-sm sm:text-base">
                 <span>View Portfolio</span>
-                <ArrowRight size={20} />
+                <ArrowRight size={16} className="sm:w-[20px]" />
               </Button>
             </Link>
-            <Link to="/contact">
-              <Button variant="secondary" size="lg">
+            <Link to="/contact" className="w-full sm:w-auto">
+              <Button variant="primary" size="lg" className="w-full sm:w-auto text-sm sm:text-base ring-2 ring-cosmic-accent shadow-lg shadow-cosmic-accent/50">
                 Get In Touch
               </Button>
             </Link>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 md:gap-6 max-w-4xl mx-auto px-2">
             {[
               { label: 'Years Experience', value: `${astrologerDetails.experience}+` },
               { label: 'Happy Clients', value: `${astrologerDetails.reviews}+` },
@@ -91,10 +91,10 @@ const HeroSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + (i * 0.1) }}
-                className="glass-card p-4"
+                className="glass-card p-3 sm:p-4"
               >
-                <div className="text-3xl font-bold gradient-text">{stat.value}</div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
+                <div className="text-xl sm:text-2xl md:text-3xl font-bold gradient-text">{stat.value}</div>
+                <div className="text-gray-400 text-xs sm:text-sm">{stat.label}</div>
               </motion.div>
             ))}
           </div>

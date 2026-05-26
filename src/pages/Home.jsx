@@ -3,7 +3,7 @@ import Navbar from '../components/layout/Navbar'
 import Footer from '../components/layout/Footer'
 import HeroSection from '../components/home/HeroSection'
 import { astrologerDetails, mockHoroscopes } from '../data/mockData'
-import { ArrowRight, Star, Award, BookOpen, Users, TrendingUp } from 'lucide-react'
+import { ArrowRight, Star, Award, BookOpen, Users, TrendingUp, MessageCircle } from 'lucide-react'
 import Button from '../components/common/Button'
 import { Link } from 'react-router-dom'
 import Card from '../components/common/Card'
@@ -70,9 +70,9 @@ const Home = () => {
       <HeroSection />
 
       {/* About Section */}
-      <section className="py-20 px-4">
+      <section className="py-12 sm:py-16 md:py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -378,51 +378,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Photo Gallery Section */}
-      <section className="py-20 px-4 bg-gradient-to-b from-transparent to-cosmic-purple/10">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl font-bold mb-4">Photo Gallery</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Moments from consultations and events
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              "https://images.unsplash.com/photo-1544367563-12123d8965cd?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=300&fit=crop",
-              "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=300&fit=crop"
-            ].map((image, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="aspect-square"
-              >
-                <img
-                  src={image}
-                  alt={`Gallery ${index + 1}`}
-                  className="w-full h-full object-cover rounded-xl hover:scale-105 transition-transform cursor-pointer"
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-20 px-4">
         <div className="max-w-4xl mx-auto">
@@ -441,6 +396,42 @@ const Home = () => {
                 Contact Me <ArrowRight size={20} className="ml-2" />
               </Button>
             </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* WhatsApp CTA Section */}
+      <section className="py-20 px-4 bg-gradient-to-r from-green-900/20 to-emerald-900/20 border-y border-green-500/30">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <div className="flex justify-center mb-6">
+              <div className="text-6xl p-4 bg-green-500/20 rounded-full">
+                💬
+              </div>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-bold mb-4 gradient-text">Chat on WhatsApp</h2>
+            <p className="text-gray-300 mb-8 max-w-2xl mx-auto text-base sm:text-lg">
+              Have questions? Connect with me instantly on WhatsApp for quick responses and immediate support
+            </p>
+            <a
+              href={`https://wa.me/${astrologerDetails.whatsapp.replace(/\D/g, '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block"
+            >
+              <Button
+                size="lg"
+                className="bg-green-500 hover:bg-green-600 text-white flex items-center justify-center space-x-2"
+              >
+                <MessageCircle size={20} />
+                <span>Start WhatsApp Chat</span>
+              </Button>
+            </a>
           </motion.div>
         </div>
       </section>
